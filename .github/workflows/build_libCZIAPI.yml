@@ -26,13 +26,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true  # 'true' to check out all submodules recursively
                             # Or use 'recursive' to check out submodules of submodules.
 
       - name: Cache vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             C:/vcpkg/installed
@@ -77,7 +77,7 @@ jobs:
         run: cmake --build ${{github.workspace}}/submodules/libCZI/build --config ${{env.BUILD_TYPE}} -j
 
       - name: Upload Windows-x64 Binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: libCZIAPI-windows-x64-binaries
           path: ${{github.workspace}}/submodules/libCZI/libCZIAPI-Binary
@@ -87,11 +87,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
       - name: Cache vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             C:/vcpkg/installed
@@ -139,7 +139,7 @@ jobs:
       - name: Build C++
         run: cmake --build ${{github.workspace}}/submodules/libCZI/build --config ${{env.BUILD_TYPE}} -j
       - name: Upload Windows-arm64 Binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: libCZIAPI-windows-arm64-binaries
           path: ${{github.workspace}}/submodules/libCZI/libCZIAPI-Binary
@@ -148,12 +148,12 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
 
       - name: Cache vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             /usr/local/share/vcpkg/installed
@@ -188,7 +188,7 @@ jobs:
         run: cmake --build ${{github.workspace}}/submodules/libCZI/build --config ${{env.BUILD_TYPE}} -j "$(nproc)"
 
       - name: Upload Ubuntu22-x64 Binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: libCZIAPI-ubuntu22-x64-binaries
           path: ${{github.workspace}}/submodules/libCZI/libCZIAPI-Binary
@@ -198,12 +198,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
 
       - name: Cache vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             /usr/local/share/vcpkg/installed
@@ -238,7 +238,7 @@ jobs:
         run: cmake --build ${{github.workspace}}/submodules/libCZI/build --config ${{env.BUILD_TYPE}} -j "$(nproc)"
 
       - name: Upload Ubuntu24-x64 Binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: libCZIAPI-ubuntu24-x64-binaries
           path: ${{github.workspace}}/submodules/libCZI/libCZIAPI-Binary
@@ -248,12 +248,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
 
       - name: Cache vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/vcpkg
@@ -294,7 +294,8 @@ jobs:
             -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" \
             -DLIBCZI_BUILD_CURL_BASED_STREAM=ON \
             -DLIBCZI_BUILD_AZURESDK_BASED_STREAM=ON \
-            -DLIBCZI_BUILD_PREFER_EXTERNALPACKAGE_LIBCURL=OFF \
+            -DLIBCZI_BUILD_PREFER_EXTERNALPACKAGE_LIBCURL=ON \
+            -DCMAKE_SHARED_LINKER_FLAGS="-L${{github.workspace}}/vcpkg/vcpkg/installed/arm64-osx/lib" \
             -DCMAKE_TOOLCHAIN_FILE="${VCPKGTOOLCHAINFILE}" \
             -DLIBCZI_BUILD_UNITTESTS=OFF \
             -DLIBCZI_BUILD_PREFER_EXTERNALPACKAGE_RAPIDJSON=OFF \
@@ -306,7 +307,7 @@ jobs:
         run: cmake --build ${{github.workspace}}/submodules/libCZI/build --config ${{env.BUILD_TYPE}} -j "$(nproc)"
 
       - name: Upload MacOS-AppleSilicon Binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: libCZIAPI-macos-applesilicon-binaries
           path: ${{github.workspace}}/submodules/libCZI/libCZIAPI-Binary
@@ -319,10 +320,10 @@ jobs:
       version: ${{ steps.read_version.outputs.version }}
       fullversion: ${{ steps.read_version.outputs.fullversion }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download All Binaries
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: binaries/
 
@@ -377,7 +378,7 @@ jobs:
           dotnet pack -p:Version=${{ steps.read_version.outputs.fullversion }} -c Release
 
       - name: Upload Nuget as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Zeiss.Micro.LibCzi.Net.nupkg
           path: |
@@ -401,10 +402,10 @@ jobs:
     runs-on: windows-latest
     needs: [prepare-native-binaries]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download NuGet Package
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: Zeiss.Micro.LibCzi.Net.nupkg
           path: ./downloads
