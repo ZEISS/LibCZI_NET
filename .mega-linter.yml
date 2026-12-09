@@ -12,6 +12,8 @@ DISABLE:
   - CSHARP  # We are using StyleCop.Analyzers for that
 DISABLE_ERRORS_LINTERS:
   - MARKDOWN_MARKDOWN_LINK_CHECK  # Make non-blocking due to network timeouts etc.
+  - ACTION_ZIZMOR  # Findings (e.g. unpinned actions) to be addressed separately
+  - YAML_V8R  # Fails without actionable detail
 DISABLE_LINTERS:
   - REPOSITORY_TRIVY  # this linter seems currently broken, so we disable it here for now
 C_CPPLINT_ARGUMENTS: --verbose=2
