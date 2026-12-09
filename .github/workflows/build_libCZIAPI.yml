@@ -284,6 +284,10 @@ jobs:
         run: |
           cd "${{github.workspace}}/submodules/libCZI"
           # note that we instruct to link statically against libgcc and libstdc++ to avoid runtime dependencies.
+          # Regarding "-DCMAKE_SHARED_LINKER_FLAGS" below - this is a workaround: the vcpkg nanoarrow package (used by libCZI) references a bare "flatccrt" library
+          # without exporting its location. libCZI's own workaround for this (WorkaroundNanoarrowFlatcc.cmake)
+          # only applies on Linux, so on macOS the linker fails with "library 'flatccrt' not found".
+          # "-DCMAKE_SHARED_LINKER_FLAGS" adds the vcpkg lib directory to the linker search path, so it finds libflatccrt.a.
           cmake  -B "./build" \
             -G Ninja \
             -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" \
